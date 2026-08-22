@@ -1,0 +1,396 @@
+.c-nav1 {
+    background-color: black;
+}
+
+.c-nav1 .container {
+    position: relative;
+
+    min-height: 70px;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.c-nav1 .navbar-brand {
+    flex-shrink: 0;
+}
+
+.c-nav-img {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    width: 220px;
+}
+
+.logo-home {
+    width: 55px;
+    height: auto;
+}
+
+.logo {
+    width: 140px;
+    height: auto;
+}
+
+
+/* =========================
+   ACCOUNT
+========================= */
+
+.account-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    white-space: nowrap;
+}
+
+.account-links a {
+    text-decoration: none;
+    color: white;
+
+    display: flex;
+    align-items: center;
+}
+
+.account-links span {
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+
+/* =========================
+   DESKTOP RIGHT
+========================= */
+
+.desktop-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.desktop-timer {
+    display: flex;
+    align-items: center;
+}
+
+
+/* =========================
+   MOBILE TIMER
+========================= */
+
+.mobile-timer {
+    display: none;
+}@media (min-width: 992px) {
+
+    /* Navbar content takes remaining space */
+    .navbar-collapse {
+        position: relative;
+
+        display: flex !important;
+        align-items: center;
+
+        flex: 1;
+
+        min-height: 70px;
+    }
+
+
+    /* =========================
+       SEARCH - TRUE CENTER
+    ========================= */
+
+    .navbar-collapse .search {
+        position: absolute;
+
+        left: 50%;
+        top: 50%;
+
+        transform: translate(-50%, -50%);
+    }
+    /* From Uiverse.io by joe-watson-sbf */ 
+.search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.search__input {
+  font-family: inherit;
+  font-size: inherit;
+  background-color: #1c1c1c;
+  border: none;
+  color: #bbbbbb;
+  padding: 0.7rem 1rem;
+  border-radius: 30px;
+  width: 12em;
+  transition: all ease-in-out .5s;
+  margin-right: -2rem;
+}
+
+.search__input:hover, .search__input:focus {
+  box-shadow: 0 0 1em #fdfdfd13;
+}
+
+.search__input:focus {
+  outline: none;
+  background-color: #292828;
+}
+
+.search__input::-webkit-input-placeholder {
+  font-weight: 100;
+  color: #4e4e4e;
+}
+
+.search__input:focus + .search__button {
+  background-color: #181818;
+}
+
+.search__button {
+  border: none;
+  background-color: transparent;
+  margin-top: .1em;
+}
+
+.search__button:hover {
+  cursor: pointer;
+}
+
+.search__icon {
+  height: 1.3em;
+  width: 1.3em;
+  color: #404040;
+}
+
+
+    /* =========================
+       RIGHT SIDE
+    ========================= */
+
+    .desktop-right {
+        margin-left: auto;
+
+        display: flex;
+        align-items: center;
+    }
+
+
+    /* Desktop timer visible */
+    .desktop-timer {
+        display: flex;
+    }
+
+
+    /* Mobile timer hidden */
+    .mobile-timer {
+        display: none;
+    }
+
+
+    /* Hide hamburger */
+    .navbar-toggler {
+        display: none;
+    }
+}@media (max-width: 991.98px) {
+
+    .c-nav1 .container {
+        min-height: 70px;
+
+        display: flex;
+
+        align-items: center;
+
+        flex-wrap: wrap;
+    }
+
+
+    /* =========================
+       LOGO
+    ========================= */
+
+    .c-nav-img {
+        width: 180px;
+    }
+
+    .logo-home {
+        width: 45px;
+    }
+
+    .logo {
+        width: 115px;
+    }
+
+
+    /* =========================
+       TIMER - RIGHT OF LOGO
+    ========================= */
+
+    .mobile-timer {
+        display: flex;
+
+        align-items: center;
+
+        margin-left: auto;
+        margin-right: 12px;
+
+        white-space: nowrap;
+
+        /*
+         * Keeps timer vertically aligned
+         * with the logo.
+         */
+        align-self: center;
+    }
+
+
+    /* =========================
+       TOGGLE
+    ========================= */
+
+    .navbar-toggler {
+        display: block;
+
+        margin: 0;
+
+        padding: 5px 8px;
+
+        border: 1px solid #777;
+
+        flex-shrink: 0;
+    }
+
+
+    /* =========================
+       DROPDOWN
+    ========================= */
+
+    .navbar-collapse {
+        flex-basis: 100%;
+
+        width: 100%;
+
+        margin-top: 15px;
+
+        padding: 20px 0;
+
+        border-top: 1px solid #333;
+
+        text-align: center;
+    }
+
+
+    /* =========================
+       SEARCH
+    ========================= */
+
+    .navbar-collapse .search {
+        position: static;
+
+        transform: none;
+
+        display: flex;
+
+        justify-content: center;
+
+        width: 100%;
+
+        margin-bottom: 20px;
+    }
+
+    .navbar-collapse .search__input {
+        width: 70%;
+
+        max-width: 300px;
+    }
+/* From Uiverse.io by joe-watson-sbf */ 
+.search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.search__input {
+  font-family: inherit;
+  font-size: inherit;
+  background-color: #1c1c1c;
+  border: none;
+  color: #bbbbbb;
+  padding: 0.7rem 1rem;
+  border-radius: 30px;
+  width: 12em;
+  transition: all ease-in-out .5s;
+  margin-right: -2rem;
+}
+
+.search__input:hover, .search__input:focus {
+  box-shadow: 0 0 1em #fdfdfd13;
+}
+
+.search__input:focus {
+  outline: none;
+  background-color: #292828;
+}
+
+.search__input::-webkit-input-placeholder {
+  font-weight: 100;
+  color: #4e4e4e;
+}
+
+.search__input:focus + .search__button {
+  background-color: #181818;
+}
+
+.search__button {
+  border: none;
+  background-color: transparent;
+  margin-top: .1em;
+}
+
+.search__button:hover {
+  cursor: pointer;
+}
+
+.search__icon {
+  height: 1.3em;
+  width: 1.3em;
+  color: #404040;
+  
+}
+
+    /* =========================
+       ACCOUNT
+    ========================= */
+
+    .navbar-collapse .desktop-right {
+        display: block;
+
+        width: 100%;
+
+        margin: 0;
+    }
+
+    .navbar-collapse .account-links {
+        display: flex;
+
+        justify-content: center;
+
+        width: 100%;
+
+        gap: 12px;
+    }
+
+
+    /* Don't show second timer in dropdown */
+    .desktop-timer {
+        display: none;
+    }
+}
