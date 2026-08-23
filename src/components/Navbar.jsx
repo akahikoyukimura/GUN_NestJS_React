@@ -1,156 +1,309 @@
-import React from 'react'
-import { NavLink } from 'react-router-dom'
-import { useSelector } from 'react-redux'
-import SessionCountdown from './SessionCountdown'
+import { NavLink,useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import SessionCountdown from "./SessionCountdown";
 import "./Navbar.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
-
-
+import  { useState } from "react";
+import { removeToken } from "../utils/authStorage";
 const Navbar = () => {
-    const state = useSelector(state => state.handleCart)
-    return (
-     <div className="sticky-top">
-<nav className="navbar navbar-expand-lg navbar-light py-3 c-nav1">
-  <div className="container">
+  
+  const navigate = useNavigate();
+  const state = useSelector((state) => state.handleCart);
+  const [accountOpen, setAccountOpen] = useState(false);
 
-    {/* =========================
-        LOGO
-    ========================= */}
-    <NavLink className="navbar-brand p-0 m-0" to="/">
-      <div className="c-nav-img">
-        <img
-          src="./assets/logo.png"
-          alt="Logo"
-          className="logo-home"
-        />
+//   const handleDisconnect = () => {
+//     // Your logout logic here
 
-        <img
-          src="./assets/name.png"
-          alt="name"
-          className="logo"
-        />
+//     setAccountOpen(false);
+// };
+const handleDisconnect = () => {
+    removeToken();
+    setAccountOpen(false);
+    navigate("/login");
+};
+
+  return (
+  <div className="sticky-top c-color">
+
+  {/* =====================================================
+      MAIN NAVBAR
+  ===================================================== */}
+  <nav className="navbar navbar-expand-lg navbar-light py-3 c-nav1">
+    <div className="container">
+
+      {/* LOGO */}
+      <NavLink className="navbar-brand p-0 m-0" to="/">
+        <div className="c-nav-img">
+
+          <img
+            src="./assets/logo.png"
+            alt="Logo"
+            className="logo-home mr-1"
+          />
+
+          <img
+            src="./assets/name.png"
+            alt="name"
+            className="logo"
+          />
+
+        </div>
+      </NavLink>
+
+
+      {/* MOBILE TIMER */}
+      <div className="mobile-timer">
+        <SessionCountdown />
       </div>
-    </NavLink>
 
 
-    {/* =========================
-        MOBILE TIMER
-    ========================= */}
-    <div className="mobile-timer">
-      <SessionCountdown />
-    </div>
+      {/* ONE MOBILE TOGGLE */}
+      <button
+        className="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <i className="bi bi-three-dots-vertical c-toggle-icon"></i>
+      </button>
 
 
-    {/* =========================
-        MOBILE TOGGLE
-    ========================= */}
+      {/* =================================================
+          ONE SINGLE DROPDOWN
+      ================================================= */}
+      <div
+        className="collapse navbar-collapse"
+        id="mainNavbar"
+      >
+
+        {/* =========================
+            SEARCH
+        ========================= */}
+        <div className="search">
+
+          <input
+            type="text"
+            className="search__input"
+            placeholder="Type your text"
+          />
+
+          <button className="search__button px-0">
+            <i className="bi bi-search search__icon px-0"></i>
+          </button>
+
+        </div>
+
+
+        {/* =========================
+            ACCOUNT + CART
+        ========================= */}
+        <div className="desktop-right">
+
+          <div className="account-links">
+
+
+            {/* <a href="#">My account</a> */}
+            <div className="account-dropdown">
     <button
-      className="navbar-toggler"
-      type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#mainNavbar"
-      aria-controls="mainNavbar"
-      aria-expanded="false"
-      aria-label="Toggle navigation"
+        type="button"
+        className="account-button"
+        onClick={() => setAccountOpen(!accountOpen)}
     >
-      <span className="navbar-toggler-icon"></span>
+        <i className="bi bi-person-fill c-icon mr-1"></i>
+        My account
     </button>
 
+    {accountOpen && (
+        <div className="account-overlay">
+            <NavLink to="/profile">
+                <i className="bi bi-person"></i>
+                Profile
+            </NavLink>
 
-    {/* =========================
-        DESKTOP / DROPDOWN CONTENT
-    ========================= */}
-    <div
-      className="collapse navbar-collapse"
-      id="mainNavbar"
-    >
+            <button
+                type="button"
+                onClick={handleDisconnect}
+            >
+                <i className="bi bi-box-arrow-right"></i>
+                Disconnect
+            </button>
+        </div>
+    )}
+</div>
 
-      {/* SEARCH */}
-      <div className="search">
-        <input
-          type="text"
-          className="search__input"
-          placeholder="Type your text"
-        />
+            <span className="mx-3">
+              <strong>|</strong>
+            </span>
 
-        <button className="search__button px-0">
-        <i class="bi bi-search search__icon px-0"></i>
-        </button>
+            <i className="bi bi-cart-fill mr-1"></i>
+
+            <a href="#">Cart</a>
+
+            <span>
+              <i className="bi bi-0-circle-fill ml-3"></i>
+            </span>
+
+          </div>
+
+
+          {/* DESKTOP TIMER */}
+          <div className="desktop-timer">
+            <SessionCountdown />
+          </div>
+
+        </div>
+
+
+        {/* =================================================
+            MOBILE MENU
+            This is inside the SAME dropdown
+        ================================================= */}
+        <ul className="mobile-menu">
+
+          <li>
+            <NavLink className="nav-link" to="/home">
+              HOME
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink className="nav-link" to="/product">
+              FIREARMS
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink className="nav-link" to="/about">
+              AR15
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink className="nav-link" to="/about">
+              ACCESSORIES
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink className="nav-link" to="/about">
+              GUNS PARTS
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink className="nav-link" to="/contact">
+              GALLERY
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink className="nav-link" to="/contact">
+              CONTACT
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink className="nav-link" to="/contact">
+              BLOG
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink className="nav-link c-link-dealer" to="/contact">
+              <i className="bi bi-geo-alt-fill mr-1"></i>
+              DEALER LOCATOR
+            </NavLink>
+          </li>
+
+        </ul>
+
       </div>
 
+    </div>
+  </nav>
 
-      {/* RIGHT SIDE */}
-      <div className="desktop-right">
 
-        {/* ACCOUNT + CART */}
-        <div className="account-links">
+  {/* =====================================================
+      DESKTOP SECOND NAVBAR ONLY
+      Completely hidden on mobile
+  ===================================================== */}
+  <nav className="navbar navbar-expand-lg py-1 c-nav2 desktop-navigation">
 
-          <a href="#">My account</a>
+    <div className="container " >
 
-          <span>|</span>
+      <div className="navbar-collapse">
 
-          <a href="#">CART</a>
+        <ul className="navbar-nav m-auto text-center">
 
-          <span>
-            <i className="bi bi-0-square-fill"></i>
-          </span>
+          <li className="nav-item">
+            <NavLink className="nav-link" to="/home">
+              HOME
+            </NavLink>
+          </li>
 
-        </div>
+          <li className="nav-item">
+            <NavLink className="nav-link" to="/product">
+              FIREARMS
+            </NavLink>
+          </li>
 
-        {/* DESKTOP TIMER */}
-        <div className="desktop-timer">
-          <SessionCountdown />
-        </div>
+          <li className="nav-item">
+            <NavLink className="nav-link" to="/about">
+              AR15
+            </NavLink>
+          </li>
+
+          <li className="nav-item">
+            <NavLink className="nav-link" to="/about">
+              ACCESSORIES
+            </NavLink>
+          </li>
+
+          <li className="nav-item">
+            <NavLink className="nav-link" to="/about">
+              GUNS PARTS
+            </NavLink>
+          </li>
+
+          <li className="nav-item">
+            <NavLink className="nav-link" to="/contact">
+              GALLERY
+            </NavLink>
+          </li>
+
+          <li className="nav-item">
+            <NavLink className="nav-link" to="/contact">
+              CONTACT
+            </NavLink>
+          </li>
+
+          <li className="nav-item">
+            <NavLink className="nav-link" to="/contact">
+              BLOG
+            </NavLink>
+          </li>
+
+          <li className="nav-item">
+            <NavLink className="nav-link c-link-dealer" to="/contact">
+              <i className="bi bi-geo-alt-fill mr-1"></i>
+              DEALER LOCATOR
+            </NavLink>
+          </li>
+
+        </ul>
 
       </div>
 
     </div>
 
-  </div>
-</nav>
+  </nav>
 
-
-        
-           <nav className="navbar navbar-expand-lg navbar-light bg-light py-3 c-nav2">
-            <div className="container">
-                <NavLink className="navbar-brand fw-bold fs-4 px-2" to="/"> React Ecommerce</NavLink>
-
-<div className="">
-  <SessionCountdown />
 </div>
+  );
+};
 
-                <button className="navbar-toggler mx-2" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span className="navbar-toggler-icon"></span>
-                </button>
-
-                <div className="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul className="navbar-nav m-auto my-2 text-center">
-                        <li className="nav-item">
-                            <NavLink className="nav-link" to="/">Home </NavLink>
-                        </li>
-                        <li className="nav-item">
-                            <NavLink className="nav-link" to="/product">Products</NavLink>
-                        </li>
-                        <li className="nav-item">
-                            <NavLink className="nav-link" to="/about">About</NavLink>
-                        </li>
-                        <li className="nav-item">
-                            <NavLink className="nav-link" to="/contact">Contact</NavLink>
-                        </li>
-                    </ul>
-                    <div className="buttons text-center">
-                        <NavLink to="/login" className="btn btn-outline-dark m-2"><i className="fa fa-sign-in-alt mr-1"></i> Login</NavLink>
-                        <NavLink to="/register" className="btn btn-outline-dark m-2"><i className="fa fa-user-plus mr-1"></i> Register</NavLink>
-                        <NavLink to="/cart" className="btn btn-outline-dark m-2"><i className="fa fa-cart-shopping mr-1"></i> Cart ({state.length}) </NavLink>
-                    </div>
-                </div>
-
-
-            </div>
-        </nav>
-     </div>
-    )
-}
-
-export default Navbar
+export default Navbar;

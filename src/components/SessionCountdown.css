@@ -15,7 +15,7 @@
   height: 25px;
 
   background: #292929;
-  color: white;
+  color: #c4c4c4;
 
   border-radius: 5px;
 
@@ -41,7 +41,7 @@
   left: 0;
   right: 0;
 
-  top: 50%;
+  top: 45%;
 
   height: 2px;
 
@@ -51,9 +51,10 @@
 }
 
 .time-separator {
-  font-size: 30px;
+  /* font-size: 30px; */
   font-weight: bold;
-  color: #555;
+  /* color: #555; */
+      margin-bottom: 3px;
 }
 
 
@@ -73,7 +74,7 @@
     font-size: 15px;
     font-weight: lighter;
 
-  color: white;
+  color: #c4c4c4;
 
   border-radius: 5px;
 
@@ -304,4 +305,133 @@
     transform: rotateX(0deg);
   }
 
+}
+
+/* =========================================
+   SESSION MODAL
+========================================= */
+
+.session-modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.75);
+
+  z-index: 99999;
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+.session-modal {
+ position: relative;
+    width: 100%;
+    max-width: 400px;
+    padding: 35px 30px 30px;
+    background: #000000;
+    color: #9d0606;
+    border: 1px solid #8d0f0f;
+    /* border-radius: 12px; */
+    text-align: center;
+    box-shadow: 0 10px 40px rgb(42 1 1 / 50%);
+}
+
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.session-modal-close {
+  position: absolute;
+
+  top: 12px;
+  right: 15px;
+
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: #aaa;
+
+  cursor: pointer;
+
+  font-size: 16px;
+}
+
+.session-modal-close:hover {
+  color: #bd1010;
+}
+
+
+/* =========================================
+   ICON
+========================================= */
+
+.session-modal-icon {
+  margin-bottom: 15px;
+
+  font-size: 35px;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.session-modal h3 {
+  margin: 0 0 10px;
+
+  font-size: 22px;
+}
+
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.session-modal p {
+  margin: 0 0 25px;
+
+  color: #aaa;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   OK BUTTON
+========================================= */
+
+.session-ok-btn {
+     min-width: 100px;
+    padding: 10px 25px;
+    border: none;
+    /* border-radius: 6px; */
+    background: #810c0c;
+    color: #c0bbbb;
+    font-size: 14px;
+    font-weight: 600;
+    color: #aea2a2;
+    transition: background 0.2s ease;
+}
+
+.session-ok-btn:hover {
+  background: #686767;
+  color: #161616;
 }

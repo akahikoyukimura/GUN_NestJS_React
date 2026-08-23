@@ -15,7 +15,19 @@ export const getToken = () => {
 //   }
 // };
 
+
+export const saveToken = (token, user) => {
+  
+    sessionStorage.setItem("access_token", token);
+
+        sessionStorage.setItem("user", user);
+
+};
+
 export const removeToken = () => {
   localStorage.removeItem("access_token");
   sessionStorage.removeItem("access_token");
+  localStorage.removeItem("user");
+  sessionStorage.removeItem("user");
+
 };
