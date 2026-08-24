@@ -3,9 +3,10 @@ import { Link, useNavigate } from "react-router-dom";
 import { Footer } from "../components";
 import { TOAST_TYPES } from "../constants/toastTypes";
 import { useLoginForm } from "../hooks/useLoginForm";
-import { login } from "../api/authApi";
+import { loginRequest } from "../api/authApi";
 import { useLoading } from "../contexts/LoadingContext";
 import { useToast } from "../contexts/ToastContext";
+import { useAuth } from "../contexts/AuthContext";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -19,20 +20,20 @@ const Login = () => {
     formState: { errors, isSubmitting },
   } = useLoginForm();
 
+  const { login } = useAuth();
+
   const HandleLogin = async (e) => {
     hideToast();
     setLoading(true);
     try {
       // API call
-      const data = await login(e);
+      console.log("reloginDto.rememberMe", rememberMe);
+      console.log("reloginDto.e", e);
+
+      const data = await loginRequest(e);
       // save token and user
-      if (rememberMe) {
-        localStorage.setItem("access_token", data.access_token);
-        localStorage.setItem("user", JSON.stringify(data.user));
-      } else {
-        sessionStorage.setItem("access_token", data.access_token);
-        sessionStorage.setItem("user", JSON.stringify(data.user));
-      }
+
+      login(data.access_token, rememberMe, JSON.stringify(data.user));
       // navigate to home page
       navigate("/home");
     } catch (error) {
@@ -128,8 +129,14 @@ const Login = () => {
                       <input
                         type="checkbox"
                         id="rememberMe"
-                        checked={rememberMe}
-                        onChange={(e) => setRememberMe(e.target.checked)}
+                        // checked={rememberMe}
+                        // onChange={(e) => {setRememberMe(e.target.checked)}}
+                        // {...register("rememberMe")}
+                        {...register("rememberMe", {
+                          onChange: (e) => {
+                            setRememberMe(e.target.checked); // Met à jour votre state local
+                          },
+                        })}
                         name="rememberMe"
                         className="c-checkbox"
                       />

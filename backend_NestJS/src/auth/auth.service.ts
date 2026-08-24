@@ -42,7 +42,7 @@ export class AuthService {
 
     // Refresh token depends on Remember Me
     const refreshToken = await this.jwtService.signAsync(payload, {
-      expiresIn: rememberMe ? '1d' : '15m',
+      expiresIn: rememberMe ? '1d' : '1h',
     });
 
     return {
@@ -68,11 +68,21 @@ export class AuthService {
         sub: payload.sub,
         email: payload.email,
       };
+      const user = await this.usersService.getUserByEmail(newPayload.email);
 
       const accessToken = await this.jwtService.signAsync(newPayload);
 
       return {
         access_token: accessToken,
+        user: {
+          id: user?.id,
+          name: user?.name,
+          email: user?.email,
+          role: user?.role,
+          isActive: user?.isActive,
+          failedLoginAttempts: user?.failedLoginAttempts,
+          lockedUntil: user?.lockedUntil,
+        },
       };
     } catch {
       throw new UnauthorizedException('Refresh token is invalid or expired');

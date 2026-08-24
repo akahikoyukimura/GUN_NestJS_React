@@ -1,22 +1,23 @@
 import React, { useEffect, useState } from "react";
 import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
-import {
-  getToken,
-  getRefreshToken,
-  saveToken,
-  removeTokens,
-  removeToken,
-} from "../utils/authStorage";
+import { getToken, saveRefreshedToken, clearToken } from "../utils/authStorage";
 import "./SessionCountdown.css";
+import { refreshToken } from "../api/authApi";
+import { useToast } from "../contexts/ToastContext";
+import { TOAST_TYPES } from "../constants/toastTypes";
+import { useAuth } from "../contexts/AuthContext";
 
 const SessionCountdown = () => {
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [sessionExpired, setSessionExpired] = useState(false);
+  const { showToast } = useToast();
 
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   useEffect(() => {
+    //setSessionExpired(true);
     const token = getToken();
 
     if (!token) {
@@ -49,61 +50,38 @@ const SessionCountdown = () => {
     } catch (error) {
       console.error("Invalid JWT:", error);
     }
-  }, []);
+  }, [sessionExpired]);
 
   /*
    * Refresh session
    */
   const handleRefreshSession = async () => {
     try {
-      const refreshToken=null
-      //= getRefreshToken()
-      ;
-
-      if (!refreshToken) {
-        handleLogout();
-        return;
-      }
-
-      const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/auth/refresh`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            refreshToken,
-          }),
-        }
-      );
-
-      if (!response.ok) {
+      const response = await refreshToken();
+      if (!response) {
+        showToast(TOAST_TYPES.ERROR, "Unable to refresh session");
         throw new Error("Unable to refresh session");
       }
 
-      const data = await response.json();
+      // const data = await response.json();
 
-      /*
-       * Save the new access token
-       */
-      saveToken(data.accessToken,data.user);
+      // Save the new access token
+      saveRefreshedToken(response.access_token);
+      // Close modal
+      console.log("sertttt", sessionExpired);
 
-      /*
-       * Close modal
-       */
       setSessionExpired(false);
+      console.log("afterljkl,l", sessionExpired);
 
-      /*
-       * Restart countdown using the new token
-       */
-      const { exp } = jwtDecode(data.accessToken);
+      // Restart countdown
+      const { exp } = jwtDecode(getToken());
 
       const now = Math.floor(Date.now() / 1000);
 
       setSecondsLeft(Math.max(exp - now, 0));
     } catch (error) {
-      console.error("Refresh token failed:", error);
+      showToast(TOAST_TYPES.ERROR, "Refresh failed: " + error.message);
+      console.error("Refresh failed:", error);
 
       handleLogout();
     }
@@ -112,14 +90,18 @@ const SessionCountdown = () => {
   /*
    * Logout
    */
-  const handleLogout = () => {
-    removeToken();
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } catch (error) {
+      showToast(TOAST_TYPES.ERROR, "Logout error: " + error.message);
+    } finally {
+      clearToken();
 
-    setSessionExpired(false);
-
-    navigate("/login", {
-      replace: true,
-    });
+      navigate("/login", {
+        replace: true,
+      });
+    }
   };
 
   const hours = Math.floor(secondsLeft / 3600);
@@ -156,7 +138,6 @@ const SessionCountdown = () => {
       {sessionExpired && (
         <div className="session-modal-overlay">
           <div className="session-modal">
-
             {/* CLOSE */}
             <button
               type="button"
@@ -188,14 +169,12 @@ const SessionCountdown = () => {
             >
               OK
             </button>
-
           </div>
         </div>
       )}
     </>
   );
 };
-
 
 /*
  * =========================================
@@ -226,7 +205,6 @@ const FlipClock = ({ value }) => {
 
   return (
     <div className="flip-clock">
-
       {/* STATIC TOP */}
       <div className="flip-half flip-top">
         <span>{current}</span>

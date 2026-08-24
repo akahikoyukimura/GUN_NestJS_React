@@ -54,7 +54,8 @@ export class AuthController {
       secure: false, // true in HTTPS production
       sameSite: 'lax',
 
-      maxAge: loginDto.rememberMe ? 30 * 24 * 60 * 60 * 1000 : undefined,
+      maxAge: loginDto.rememberMe ? 1 * 24 * 60 * 60 * 1000 : undefined,
+      path: '/auth', // for browser to only send cookie if auth api not for every api
     });
 
     return {
@@ -65,6 +66,7 @@ export class AuthController {
   }
 
   @Post('refresh')
+  @Public()
   async refresh(@Req() request: any) {
     const refreshToken = request.cookies?.refresh_token;
 
@@ -76,8 +78,14 @@ export class AuthController {
   }
 
   @Post('logout')
+  @Public()
   logout(@Res({ passthrough: true }) response: Response) {
-    response.clearCookie('refresh_token');
+    response.clearCookie('refresh_token', {
+      httpOnly: true,
+      secure: false,
+      sameSite: 'lax',
+      path: '/auth',
+    });
 
     return {
       message: 'Logged out successfully',
