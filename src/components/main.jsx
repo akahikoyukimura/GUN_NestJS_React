@@ -163,16 +163,16 @@ const Home = () => {
    */
 
   useEffect(() => {
-    // clearInterval(autoSlideRef.current);
-    // autoSlideRef.current = setInterval(() => {
-    //   if (!isHoveringRef.current && !isTransitioning) {
-    //     setCurrentSlide((prev) => prev + 1);
-    //     setIsTransitioning(true);
-    //   }
-    // }, 6000);
-    // return () => {
-    //   clearInterval(autoSlideRef.current);
-    // };
+    clearInterval(autoSlideRef.current);
+    autoSlideRef.current = setInterval(() => {
+      if (!isHoveringRef.current && !isTransitioning) {
+        setCurrentSlide((prev) => prev + 1);
+        setIsTransitioning(true);
+      }
+    }, 6000);
+    return () => {
+      clearInterval(autoSlideRef.current);
+    };
   }, [currentSlide, isTransitioning]);
 
   /*
@@ -201,12 +201,12 @@ const Home = () => {
 
     clearInterval(autoSlideRef.current);
 
-    // autoSlideRef.current = setInterval(() => {
-    //   if (!isHoveringRef.current && !isTransitioning) {
-    //     setCurrentSlide((prev) => prev + 1);
-    //     setIsTransitioning(true);
-    //   }
-    // }, 6000);
+    autoSlideRef.current = setInterval(() => {
+      if (!isHoveringRef.current && !isTransitioning) {
+        setCurrentSlide((prev) => prev + 1);
+        setIsTransitioning(true);
+      }
+    }, 6000);
   };
 
   return (
