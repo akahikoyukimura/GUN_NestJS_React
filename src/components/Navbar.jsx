@@ -194,7 +194,7 @@ const Navbar = () => {
               </li>
 
               <li>
-                <NavLink className="nav-link " to="/contact">
+                <NavLink className="nav-link c-link-dealer" to="/contact">
                   <i className="bi bi-geo-alt-fill mr-1 c-link-dealer"></i>
                   DEALER LOCATOR
                 </NavLink>
