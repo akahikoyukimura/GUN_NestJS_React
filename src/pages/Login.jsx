@@ -33,7 +33,9 @@ const Login = () => {
       const data = await loginRequest(e);
       // save token and user
 
+
       login(data.access_token, rememberMe, JSON.stringify(data.user));
+      //saveToken(data.access_token, rememberMe, JSON.stringify(data.user));
       // navigate to home page
       navigate("/home");
     } catch (error) {

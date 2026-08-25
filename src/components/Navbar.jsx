@@ -1,5 +1,4 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
 import SessionCountdown from "./SessionCountdown";
 import "./Navbar.css";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -9,7 +8,6 @@ import { clearToken } from "../utils/authStorage";
 import { useAuth } from "../contexts/AuthContext";
 const Navbar = () => {
   const navigate = useNavigate();
-  const state = useSelector((state) => state.handleCart);
   const [accountOpen, setAccountOpen] = useState(false);
   const accountDropdownRef = useRef(null);
   const { logout } = useAuth();
@@ -43,7 +41,7 @@ const Navbar = () => {
       <nav className="navbar navbar-expand-lg navbar-light py-3 c-nav1">
         <div className="container">
           {/* LOGO */}
-          <NavLink className="navbar-brand p-0 m-0" to="/">
+          <NavLink className="navbar-brand p-0 m-0" to="/home">
             <div className="c-nav-img">
               <img
                 src="./assets/logo.png"
@@ -129,7 +127,7 @@ const Navbar = () => {
 
                 <i className="bi bi-cart-fill mr-1"></i>
 
-                <a href="#">Cart</a>
+                <a href="/cart">Cart</a>
 
                 <span>
                   <i className="bi bi-0-circle-fill ml-3"></i>
@@ -196,8 +194,8 @@ const Navbar = () => {
               </li>
 
               <li>
-                <NavLink className="nav-link c-link-dealer" to="/contact">
-                  <i className="bi bi-geo-alt-fill mr-1"></i>
+                <NavLink className="nav-link " to="/contact">
+                  <i className="bi bi-geo-alt-fill mr-1 c-link-dealer"></i>
                   DEALER LOCATOR
                 </NavLink>
               </li>
@@ -262,9 +260,9 @@ const Navbar = () => {
                 </NavLink>
               </li>
 
-              <li className="nav-item">
-                <NavLink className="nav-link c-link-dealer" to="/contact">
-                  <i className="bi bi-geo-alt-fill mr-1"></i>
+              <li className="nav-item  c-link-dealer ">
+                <NavLink className="nav-link dealer" to="/contact">
+                  <i className="bi bi-geo-alt-fill mr-2"></i>
                   DEALER LOCATOR
                 </NavLink>
               </li>
