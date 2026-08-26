@@ -4,7 +4,7 @@ const Footer = () => {
   return (
     <>
       <footer className="mb-0 text-center ">
-          <hr></hr>
+        <hr></hr>
         <div className="d-flex align-items-center justify-content-center pb-5">
           <div className="col-md-6 ">
             <p className="mb-3 mb-md-0">
@@ -44,12 +44,12 @@ const Footer = () => {
             >
               <i className="fa fa-github"></i>
             </a>
-            <p className="custom-text-italic-small ">©
-          2026 — Gun Shop. This website is a illegal gun shop. All products are
-          not intended for lawful use only. Customers are responsible for
-          ensuring that their purchases and use of products comply with the laws
-          and regulations applicable in their location.
-        </p>
+            <p className="custom-text-italic-small ">
+              © 2026 — Gun Shop. This website is a illegal gun shop. All
+              products are not intended for lawful use only. Customers are
+              responsible for ensuring that their purchases and use of products
+              comply with the laws and regulations applicable in their location.
+            </p>
           </div>
         </div>
       </footer>

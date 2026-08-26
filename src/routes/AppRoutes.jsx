@@ -14,6 +14,7 @@ import {
 } from "../pages";
 import PublicRoute from "./Auth/PublicRoute";
 import ProtectedRoute from "./Auth/ProtectedRoute";
+import AppLayout from "./AppLayout";
 
 const AppRoutes = () => {
   return (
@@ -30,19 +31,22 @@ const AppRoutes = () => {
       </Route>
 
       {/* Protected routes */}
-      <Route element={<ProtectedRoute />}>
-        <Route path="/product" element={<Products />} />
-        <Route path="/product/:id" element={<Product />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/home" element={<Home />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/checkout" element={<Checkout />} />
-      </Route>
 
-      {/* Unknown route */}
-      <Route path="/product/*" element={<PageNotFound />} />
-      <Route path="*" element={<PageNotFound />} />
+      <Route element={<AppLayout />}>
+        <Route element={<ProtectedRoute />}>
+          <Route path="/product" element={<Products />} />
+          <Route path="/product/:id" element={<Product />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+        </Route>
+
+        {/* Unknown route */}
+        <Route path="/product/*" element={<PageNotFound />} />
+        <Route path="*" element={<PageNotFound />} />
+      </Route>
     </Routes>
   );
 };

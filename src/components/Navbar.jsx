@@ -6,11 +6,13 @@ import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import { useEffect, useRef, useState } from "react";
 import { clearToken } from "../utils/authStorage";
 import { useAuth } from "../contexts/AuthContext";
+import { useTheme } from "../contexts/ThemeContext";
 const Navbar = () => {
   const navigate = useNavigate();
   const [accountOpen, setAccountOpen] = useState(false);
   const accountDropdownRef = useRef(null);
   const { logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -56,6 +58,14 @@ const Navbar = () => {
           {/* MOBILE TIMER */}
           <div className="mobile-timer">
             <SessionCountdown />
+            <label className="switch">
+              <input
+                type="checkbox"
+                checked={theme === "light" ? "checked" : ""}
+                onChange={toggleTheme}
+              />
+              <span className="slider"></span>
+            </label>
           </div>
 
           {/* ONE MOBILE TOGGLE */}
@@ -78,7 +88,7 @@ const Navbar = () => {
             {/* =========================
             SEARCH
         ========================= */}
-            <div className="search">
+            <div className="search mr-2">
               <input
                 type="text"
                 className="search__input"
@@ -86,7 +96,7 @@ const Navbar = () => {
               />
 
               <button className="search__button px-0">
-                <i className="bi bi-search search__icon px-0"></i>
+                <i className="bi bi-search search__icon px-0 mr-3"></i>
               </button>
             </div>
 
@@ -137,6 +147,14 @@ const Navbar = () => {
               {/* DESKTOP TIMER */}
               <div className="desktop-timer">
                 <SessionCountdown />
+                <label className="switch">
+                  <input
+                    type="checkbox"
+                    checked={theme === "light" ? "checked" : ""}
+                    onChange={toggleTheme}
+                  />
+                  <span className="slider"></span>
+                </label>
               </div>
             </div>
 

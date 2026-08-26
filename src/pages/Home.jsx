@@ -4,12 +4,12 @@ function Home() {
   return (
     <>
       <Navbar />
-      
+
       <Main />
       {/* <Product /> */}
       <Footer />
     </>
-  )
+  );
 }
 
-export default Home
+export default Home;

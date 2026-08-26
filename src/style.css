@@ -3,7 +3,6 @@ body {
   color: #acacac;
 }
 
-
 .custom-text-italic {
   font-size: x-small;
   font-style: italic;
@@ -28,7 +27,7 @@ body {
   background-image: url("./../public/assets/log3.jpg");
   background-repeat: no-repeat;
   background-size: cover;
-   background-attachment: fixed;
+  background-attachment: fixed;
   /* filter: brightness(0.5); */
 }
 
@@ -64,7 +63,7 @@ body {
   color: #acacac;
 }
 
-.input:-webkit-autofill{
+.input:-webkit-autofill {
   -webkit-box-shadow: none;
   -webkit-text-fill-color: #acacac;
   transition: background-color 9999s ease-in-out 0s;
@@ -76,8 +75,8 @@ body {
   outline: none;
   font-size: 16px;
   border-bottom: 1px solid #757575ab;
-      border-radius: unset;
-          align-content: center;
+  border-radius: unset;
+  align-content: center;
 
   color: #747474;
 }
@@ -85,10 +84,6 @@ body {
 .custom-bb {
   border-bottom: 1px solid #7575751c;
 }
-
-
-
-
 
 .c-checkbox {
   width: 15px;
@@ -121,89 +116,71 @@ body {
   line-height: 1;
 }
 
-.c-alert{
-      color: #bc767e;
-    background-color: #4400007d;
-    box-shadow: inset 2px 5px 10px rgb(5, 5, 5);
-    border: none;
-    border-radius: unset;
-    font-size: smaller;
-    padding-left: 5%;
-        border-bottom: 1px solid #923535ab;
+.c-alert {
+  color: #bc767e;
+  background-color: #4400007d;
+  box-shadow: inset 2px 5px 10px rgb(5, 5, 5);
+  border: none;
+  border-radius: unset;
+  font-size: smaller;
+  padding-left: 5%;
+  border-bottom: 1px solid #923535ab;
 }
 
-
-
-
-
-
-
-.c-invalid{
-background-color: #4400007d;
-    border-bottom: 1px solid #ba2222ab;
+.c-invalid {
+  background-color: #4400007d;
+  border-bottom: 1px solid #ba2222ab;
 }
 
-.c-invalid-text{
+.c-invalid-text {
   font-size: 12px;
 }
 
-
-
-
-
-
 .button {
-    --main-color: rgb(191 191 191);
-   --main-bg-color: rgb(119 119 119 / 34%);
-    --pattern-color: rgb(170 170 170 / 7%);
-    filter: hue-rotate(0deg);
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 0.5rem;
-    background: radial-gradient(
-      circle,
-      var(--main-bg-color) 0%,
-      rgba(0, 0, 0, 0) 95%
-    ),
+  --main-color: rgb(191 191 191);
+  --main-bg-color: rgb(119 119 119 / 34%);
+  --pattern-color: rgb(170 170 170 / 7%);
+  filter: hue-rotate(0deg);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5rem;
+  background:
+    radial-gradient(circle, var(--main-bg-color) 0%, rgba(0, 0, 0, 0) 95%),
     linear-gradient(var(--pattern-color) 1px, transparent 1px),
     linear-gradient(to right, var(--pattern-color) 1px, transparent 1px);
-    background-size: cover,
+  background-size:
+    cover,
     15px 15px,
     15px 15px;
-    background-position: center center,
+  background-position:
+    center center,
     center center,
     center center;
-    border-image: radial-gradient(
+  border-image: radial-gradient(
       circle,
       var(--main-color) 0%,
       rgba(0, 0, 0, 0) 100%
     )
     1;
-    border-width: 1px 0 1px 0;
-    color: var(--main-color);
-    padding: 1rem 3rem;
-    font-weight: 700;
-    font-size: 1.5rem;
-    transition: background-size 0.2s ease-in-out;
-    width: 100%;
+  border-width: 1px 0 1px 0;
+  color: var(--main-color);
+  padding: 1rem 3rem;
+  font-weight: 700;
+  font-size: 1.5rem;
+  transition: background-size 0.2s ease-in-out;
+  width: 100%;
 }
 
 .button:hover {
   background-size:
     cover,
     10px 10px,
-    10px 10px; cursor: crosshair;
-
+    10px 10px;
+  cursor: crosshair;
 }
 .button:active {
   filter: hue-rotate(250deg);
 }
-
-
-
-
-
-
 
 .screen-page {
   animation: revealPage 1.2s ease-out forwards;
@@ -229,4 +206,23 @@ background-color: #4400007d;
     opacity: 1;
     filter: blur(0) brightness(1);
   }
+}
+
+/* ------------------------------------------------ */
+:root {
+  --background-color: #dadada;
+  --text-color: #111111;
+  --card-color: #f5f5f5;
+}
+
+:root[data-theme="dark"] {
+  --background-color: #080808;
+  --text-color: #dadada;
+  --card-color: #151515;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background-color);
+  color: var(--text-color);
 }

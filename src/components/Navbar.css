@@ -1,6 +1,11 @@
+/* =========================================================
+   NAVBAR COLORS
+========================================================= */
+
 .c-nav1 {
   background-color: black;
 }
+
 .c-nav2 {
   background-color: #c4c4c4;
   height: 3rem;
@@ -19,19 +24,22 @@
   cursor: crosshair;
 }
 
+/* =========================================================
+   SECOND NAVIGATION
+========================================================= */
+
 .nav-item {
   border-right: 1px solid #9e9e9e;
   font-weight: 500;
   padding-left: 6px;
   padding-right: 6px;
-  /* border-left: 1px solid #9e9e9e; */
 }
 
 .c-link-dealer {
   background-color: #a81414;
   color: #c4c4c4 !important;
-  padding-left: 0px;
-  padding-right: 0px;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .c-link-dealer i {
@@ -43,7 +51,7 @@
 }
 
 .nav-link {
-  padding: 12px 0px;
+  padding: 12px 0;
 }
 
 .navbar-nav .nav-link.active {
@@ -54,10 +62,12 @@
   background-color: #bd0d0d;
   color: #c4c4c4;
 }
+
 .dealer:hover {
   background-color: #bd0d0d;
   color: #c4c4c4;
 }
+
 .navbar-nav .c-link-dealer.active {
   background-color: #bd0d0d;
   color: #c4c4c4;
@@ -77,6 +87,10 @@
   border-left: 1px solid #9e9e9e;
 }
 
+/* =========================================================
+   NAV1 CONTAINER
+========================================================= */
+
 .c-nav1 .container {
   position: relative;
 
@@ -84,14 +98,20 @@
 
   display: flex;
   align-items: center;
+
+  width: 100%;
 }
 
-/* =========================
+/* =========================================================
    LOGO
-========================= */
+========================================================= */
 
 .c-nav1 .navbar-brand {
+  flex: 0 1 auto;
   flex-shrink: 0;
+
+  padding: 0;
+  margin: 0;
 }
 
 .c-nav-img {
@@ -99,28 +119,32 @@
   align-items: center;
   gap: 5px;
 
-  width: 220px;
+  width: auto;
 }
 
 .logo-home {
   width: 55px;
   height: auto;
+
+  flex-shrink: 0;
+
   animation: float 3s ease-in-out infinite;
 }
 
 .logo {
   width: 140px;
   height: auto;
+
+  flex-shrink: 1;
 }
 
-/* =========================
+/* =========================================================
    ACCOUNT
-========================= */
+========================================================= */
 
 .account-links {
   display: flex;
   align-items: center;
-  /* gap: 10px; */
 
   white-space: nowrap;
 }
@@ -136,153 +160,289 @@
 .account-links span {
   display: flex;
   align-items: center;
+
   color: #aa1414;
 }
 
-/* =========================
+/* =========================================================
    DESKTOP RIGHT
-========================= */
+========================================================= */
 
 .desktop-right {
   display: flex;
   align-items: center;
-  gap: 20px;
+
+  gap: clamp(15px, 2vw, 35px);
+
+  white-space: nowrap;
 }
 
 .desktop-timer {
   display: flex;
   align-items: center;
+
+  gap: clamp(10px, 1vw, 20px);
+
+  white-space: nowrap;
 }
 
-/* =========================
+/* =========================================================
    MOBILE TIMER
-========================= */
+========================================================= */
 
 .mobile-timer {
   display: none;
 }
-@media (min-width: 992px) {
-  /* Navbar content takes remaining space */
-  .navbar-collapse {
-    position: relative;
 
-    display: flex !important;
-    align-items: center;
+/* =========================================================
+   SEARCH
+========================================================= */
 
-    flex: 1;
+.search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-    min-height: 70px;
-  }
-
-  /* =========================
-       SEARCH - TRUE CENTER
-    ========================= */
-
-  .navbar-collapse .search {
-    position: absolute;
-
-    left: 35%;
-    top: 50%;
-
-    transform: translate(-50%, -50%);
-  }
-  /* From Uiverse.io by joe-watson-sbf */
-  .search {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    text-align: center;
-  }
-
-  .search__input {
-    font-family: inherit;
-    font-size: inherit;
-    background-color: #1c1c1c;
-    border: none;
-    color: #9b9b9b;
-    padding: 0.7rem 1rem;
-    border-radius: 30px;
-    width: 25em;
-    transition: all ease-in-out 0.5s;
-    margin-right: -2rem;
-  }
-
-  .search__input:hover,
-  .search__input:focus {
-    box-shadow: 0 0 1em #fdfdfd13;
-  }
-
-  .search__input:focus {
-    outline: none;
-    background-color: #292828;
-  }
-
-  .search__input::-webkit-input-placeholder {
-    font-weight: 100;
-    color: #9b9b9b;
-  }
-
-  .search__input:focus + .search__button {
-    background-color: transparent;
-  }
-
-  .search__button {
-    border: none;
-    background-color: transparent;
-    margin-top: 0.1em;
-  }
-
-  .search__button:hover {
-    cursor: crosshair;
-  }
-
-  .search__icon {
-    height: 1.3em;
-    width: 1.3em;
-    color: #aa1414;
-    -webkit-text-stroke: 1px currentColor;
-  }
-
-  /* =========================
-       RIGHT SIDE
-    ========================= */
-
-  .desktop-right {
-    margin-left: auto;
-
-    display: flex;
-    align-items: center;
-  }
-
-  /* Desktop timer visible */
-  .desktop-timer {
-    display: flex;
-  }
-
-  /* Mobile timer hidden */
-  .mobile-timer {
-    display: none;
-  }
-
-  /* Hide hamburger */
-  .navbar-toggler {
-    display: none;
-  }
+  text-align: center;
 }
-@media (max-width: 991.98px) {
+
+.search__input {
+  font-family: inherit;
+  font-size: inherit;
+
+  background-color: #1c1c1c;
+
+  border: none;
+
+  color: #9b9b9b;
+
+  padding: 0.7rem 1rem;
+
+  border-radius: 30px;
+
+  width: 25em;
+
+  transition: all ease-in-out 0.5s;
+
+  margin-right: -2rem;
+}
+
+.search__input:hover,
+.search__input:focus {
+  box-shadow: 0 0 1em #fdfdfd13;
+}
+
+.search__input:focus {
+  outline: none;
+
+  background-color: #292828;
+}
+
+.search__input::-webkit-input-placeholder {
+  font-weight: 100;
+  color: #9b9b9b;
+}
+
+.search__input:focus + .search__button {
+  background-color: transparent;
+}
+
+.search__button {
+  border: none;
+
+  background-color: transparent;
+
+  margin-top: 0.1em;
+}
+
+.search__button:hover {
+  cursor: crosshair;
+}
+
+.search__icon {
+  height: 1.3em;
+  width: 1.3em;
+
+  color: #aa1414;
+
+  -webkit-text-stroke: 1px currentColor;
+}
+
+/* =========================================================
+   DESKTOP NAV1
+========================================================= */
+
+@media (min-width: 992px) {
+  /* -------------------------------------------------------
+     MAIN CONTAINER
+  ------------------------------------------------------- */
+
   .c-nav1 .container {
     min-height: 70px;
 
     display: flex;
+    align-items: center;
+    justify-content: space-between;
 
+    width: 100%;
+  }
+
+  /* -------------------------------------------------------
+     LOGO
+  ------------------------------------------------------- */
+
+  .c-nav1 .navbar-brand {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .c-nav-img {
+    width: auto;
+
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+  }
+
+  .logo-home {
+    width: 55px;
+    height: auto;
+
+    flex-shrink: 0;
+  }
+
+  .logo {
+    width: 140px;
+    height: auto;
+
+    flex-shrink: 1;
+  }
+
+  /* -------------------------------------------------------
+     NAVBAR COLLAPSE
+  ------------------------------------------------------- */
+
+  .c-nav1 .navbar-collapse {
+    display: flex !important;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 1 1 auto;
+
+    min-width: 0;
+    min-height: 70px;
+
+    margin-left: clamp(20px, 4vw, 70px);
+  }
+
+  /* -------------------------------------------------------
+     SEARCH
+  ------------------------------------------------------- */
+
+  .navbar-collapse .search {
+    position: static;
+
+    transform: none;
+
+    display: flex;
+    align-items: center;
+
+    flex: 0 1 clamp(220px, 28vw, 400px);
+
+    width: auto;
+
+    min-width: 180px;
+
+    margin: 0 auto;
+  }
+
+  .navbar-collapse .search__input {
+    width: 100%;
+
+    min-width: 0;
+  }
+
+  /* -------------------------------------------------------
+     RIGHT SIDE
+  ------------------------------------------------------- */
+
+  .c-nav1 .desktop-right {
+    display: flex;
+    align-items: center;
+
+    flex: 0 1 auto;
+
+    /* margin-left: auto; */
+    margin-right: 2%;
+    gap: clamp(15px, 2vw, 35px);
+
+    white-space: nowrap;
+  }
+
+  /* -------------------------------------------------------
+     DESKTOP TIMER
+  ------------------------------------------------------- */
+
+  .desktop-timer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: clamp(10px, 1vw, 20px);
+
+    white-space: nowrap;
+
+    height: 100%;
+  }
+
+  /*
+     Keep the switch design untouched.
+
+     Only remove its vertical offset so it participates
+     in the same flex alignment as SessionCountdown.
+  */
+  .desktop-timer .switch {
+    margin-top: 8%;
+  }
+
+  /* -------------------------------------------------------
+     MOBILE ELEMENTS
+  ------------------------------------------------------- */
+
+  .mobile-timer {
+    display: none;
+  }
+
+  .navbar-toggler {
+    display: none;
+  }
+}
+
+/* =========================================================
+   MOBILE / TABLET
+========================================================= */
+
+@media (max-width: 991.98px) {
+  /* -------------------------------------------------------
+     MAIN NAV1
+  ------------------------------------------------------- */
+
+  .c-nav1 .container {
+    min-height: 70px;
+
+    display: flex;
     align-items: center;
 
     flex-wrap: wrap;
   }
 
-  /* =========================
-       LOGO
-    ========================= */
+  /* -------------------------------------------------------
+     LOGO
+  ------------------------------------------------------- */
 
   .c-nav-img {
     width: 180px;
@@ -290,6 +450,7 @@
 
   .logo-home {
     width: 45px;
+
     animation: float 3s ease-in-out infinite;
   }
 
@@ -297,30 +458,39 @@
     width: 115px;
   }
 
-  /* =========================
-       TIMER - RIGHT OF LOGO
-    ========================= */
+  /* -------------------------------------------------------
+     MOBILE TIMER
+  ------------------------------------------------------- */
 
   .mobile-timer {
     display: flex;
 
     align-items: center;
 
+    justify-content: center;
+
     margin-left: auto;
     margin-right: 12px;
 
     white-space: nowrap;
 
-    /*
-         * Keeps timer vertically aligned
-         * with the logo.
-         */
     align-self: center;
+
+    gap: 10px;
   }
 
-  /* =========================
-       TOGGLE
-    ========================= */
+  /*
+     Same principle as desktop:
+     keep the switch itself unchanged, only remove
+     the vertical positioning offset.
+  */
+  .mobile-timer .switch {
+    margin-top: 8%;
+  }
+
+  /* -------------------------------------------------------
+     MOBILE TOGGLE
+  ------------------------------------------------------- */
 
   .navbar-toggler {
     display: block;
@@ -338,29 +508,43 @@
     color: #c4c4c4 !important;
   }
 
-  /* =========================
-       DROPDOWN
-    ========================= */
+  /* -------------------------------------------------------
+     MOBILE DROPDOWN
+  ------------------------------------------------------- */
 
-  .navbar-collapse {
-    flex-basis: 100%;
+  #mainNavbar {
+    position: fixed;
+
+    top: 80px;
+    left: 0;
+    right: 0;
 
     width: 100%;
 
-    margin-top: 15px;
+    max-height: calc(100vh - 80px);
 
-    padding: 20px 0;
+    overflow-y: auto;
+
+    background-color: black;
+
+    z-index: 9999;
+
+    padding: 20px;
 
     border-top: 1px solid #333;
 
     text-align: center;
+
+    -webkit-overflow-scrolling: touch;
+
+    overscroll-behavior: contain;
   }
 
-  /* =========================
-       SEARCH
-    ========================= */
+  /* -------------------------------------------------------
+     MOBILE SEARCH
+  ------------------------------------------------------- */
 
-  .navbar-collapse .search {
+  #mainNavbar .search {
     position: static;
 
     transform: none;
@@ -369,34 +553,51 @@
 
     justify-content: center;
 
+    align-items: center;
+
     width: 100%;
 
     margin-bottom: 20px;
   }
 
-  .navbar-collapse .search__input {
+  #mainNavbar .search__input {
     width: 70%;
 
     max-width: 300px;
   }
-  /* From Uiverse.io by joe-watson-sbf */
+
+  /* -------------------------------------------------------
+     MOBILE SEARCH BASE
+  ------------------------------------------------------- */
+
   .search {
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
+
     text-align: center;
   }
 
   .search__input {
     font-family: inherit;
     font-size: inherit;
+
     background-color: #1c1c1c;
+
     border: none;
+
     color: #9b9b9b;
+
     padding: 0.7rem 1rem;
+
     border-radius: 30px;
+
     width: 12em;
+
     transition: all ease-in-out 0.5s;
+
     margin-right: -2rem;
   }
 
@@ -407,11 +608,13 @@
 
   .search__input:focus {
     outline: none;
+
     background-color: #292828;
   }
 
   .search__input::-webkit-input-placeholder {
     font-weight: 100;
+
     color: #9b9b9b;
   }
 
@@ -421,7 +624,9 @@
 
   .search__button {
     border: none;
+
     background-color: transparent;
+
     margin-top: 0.1em;
   }
 
@@ -432,55 +637,96 @@
   .search__icon {
     height: 1.3em;
     width: 1.3em;
+
     color: #aa1414;
+
     -webkit-text-stroke: 1px currentColor;
   }
 
-  /* =========================
-       ACCOUNT
-    ========================= */
+  /* -------------------------------------------------------
+     MOBILE ACCOUNT
+  ------------------------------------------------------- */
 
-  .navbar-collapse .desktop-right {
-    display: block;
+  #mainNavbar .desktop-right {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
 
     width: 100%;
 
     margin: 0;
   }
 
-  .navbar-collapse .account-links {
+  #mainNavbar .account-links {
     display: flex;
 
     justify-content: center;
 
+    align-items: center;
+
     width: 100%;
 
-    /* gap: 12px; */
+    gap: 8px;
   }
 
-  /* Don't show second timer in dropdown */
-  .desktop-timer {
+  /* -------------------------------------------------------
+     HIDE DESKTOP TIMER IN MOBILE MENU
+  ------------------------------------------------------- */
+
+  #mainNavbar .desktop-timer {
     display: none;
   }
+
+  /* -------------------------------------------------------
+     MOBILE MENU
+  ------------------------------------------------------- */
+
+  #mainNavbar .mobile-menu {
+    display: block;
+
+    list-style: none;
+
+    width: 100%;
+
+    padding: 0;
+
+    margin: 20px 0 0;
+  }
+
+  #mainNavbar .mobile-menu li {
+    width: 100%;
+
+    border-top: 1px solid #333;
+  }
+
+  #mainNavbar .mobile-menu li:last-child {
+    border-bottom: 1px solid #333;
+  }
+
+  #mainNavbar .mobile-menu .nav-link {
+    display: block;
+
+    padding: 12px 15px;
+
+    color: white;
+
+    text-decoration: none;
+  }
+
+  /* -------------------------------------------------------
+     HIDE SECOND NAVIGATION ON MOBILE
+  ------------------------------------------------------- */
+
+  .desktop-navigation {
+    display: none !important;
+  }
 }
 
-@keyframes float {
-  0% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-5px);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
-}
-
-/* =========================================
-   MOBILE MENU
-========================================= */
+/* =========================================================
+   MOBILE MENU DEFAULT
+========================================================= */
 
 .mobile-menu {
   display: none;
@@ -488,269 +734,25 @@
   list-style: none;
 
   padding: 0;
+
   margin: 20px 0 0;
 
   width: 100%;
 }
 
-/* =========================================
-   DESKTOP SECOND NAV
-========================================= */
+/* =========================================================
+   DESKTOP SECOND NAVIGATION
+========================================================= */
 
 .desktop-navigation {
   display: flex;
+
   justify-content: center;
 }
 
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 991.98px) {
-  /* -------------------------------------
-       MAIN NAVBAR
-    ------------------------------------- */
-
-  .c-nav1 .container {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  /* -------------------------------------
-       LOGO
-    ------------------------------------- */
-
-  .c-nav-img {
-    width: 180px;
-  }
-
-  .logo-home {
-    width: 45px;
-  }
-
-  .logo {
-    width: 115px;
-  }
-
-  /* -------------------------------------
-       TIMER
-    ------------------------------------- */
-
-  .mobile-timer {
-    display: flex;
-
-    align-items: center;
-
-    margin-left: auto;
-    margin-right: 12px;
-
-    white-space: nowrap;
-  }
-
-  /* -------------------------------------
-       TOGGLE
-    ------------------------------------- */
-
-  .navbar-toggler {
-    display: block;
-
-    margin: 0;
-
-    padding: 5px 8px;
-
-    border: 1px solid #777;
-
-    flex-shrink: 0;
-  }
-
-  /* -------------------------------------
-       ONE DROPDOWN
-    ------------------------------------- */
-
-  @media (max-width: 991.98px) {
-    .c-nav1 .container {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    /* LOGO */
-    .c-nav-img {
-      width: 180px;
-    }
-
-    .logo-home {
-      width: 45px;
-    }
-
-    .logo {
-      width: 115px;
-    }
-
-    /* TIMER */
-    .mobile-timer {
-      display: flex;
-      align-items: center;
-
-      margin-left: auto;
-      margin-right: 12px;
-
-      white-space: nowrap;
-    }
-
-    /* TOGGLE */
-    .navbar-toggler {
-      display: block;
-      margin: 0;
-
-      padding: 5px 8px;
-
-      border: 1px solid #777;
-
-      flex-shrink: 0;
-    }
-
-    /* =================================
-       DROPDOWN
-    ================================= */
-
-    #mainNavbar {
-      position: fixed;
-
-      top: 80px;
-      left: 0;
-      right: 0;
-
-      width: 100%;
-
-      max-height: calc(100vh - 80px);
-
-      overflow-y: auto;
-
-      background-color: black;
-
-      z-index: 9999;
-
-      padding: 20px;
-
-      border-top: 1px solid #333;
-
-      text-align: center;
-
-      /* Mobile scrolling */
-      -webkit-overflow-scrolling: touch;
-
-      overscroll-behavior: contain;
-    }
-
-    /* SEARCH */
-
-    #mainNavbar .search {
-      position: static;
-
-      transform: none;
-
-      display: flex;
-
-      justify-content: center;
-
-      width: 100%;
-
-      margin-bottom: 20px;
-    }
-
-    #mainNavbar .search__input {
-      width: 70%;
-      max-width: 300px;
-    }
-
-    /* ACCOUNT */
-
-    #mainNavbar .desktop-right {
-      display: flex;
-
-      flex-direction: column;
-
-      align-items: center;
-
-      width: 100%;
-
-      margin: 0;
-    }
-
-    #mainNavbar .account-links {
-      display: flex;
-
-      justify-content: center;
-
-      width: 100%;
-
-      gap: 8px;
-    }
-
-    /* Hide desktop timer */
-    #mainNavbar .desktop-timer {
-      display: none;
-    }
-
-    /* MOBILE MENU */
-
-    #mainNavbar .mobile-menu {
-      display: block;
-
-      list-style: none;
-
-      width: 100%;
-
-      padding: 0;
-
-      margin: 20px 0 0;
-    }
-
-    #mainNavbar .mobile-menu li {
-      width: 100%;
-
-      border-top: 1px solid #333;
-    }
-
-    #mainNavbar .mobile-menu li:last-child {
-      border-bottom: 1px solid #333;
-    }
-
-    #mainNavbar .mobile-menu .nav-link {
-      display: block;
-
-      padding: 12px 15px;
-
-      color: white;
-
-      text-decoration: none;
-    }
-
-    /* Hide second navbar */
-    .desktop-navigation {
-      display: none !important;
-    }
-  }
-}
-
-#mainNavbar::-webkit-scrollbar {
-  width: 6px;
-}
-
-#mainNavbar::-webkit-scrollbar-track {
-  background: #111;
-}
-
-#mainNavbar::-webkit-scrollbar-thumb {
-  background: #555;
-  border-radius: 10px;
-}
-
-#mainNavbar::-webkit-scrollbar-thumb:hover {
-  background: #777;
-}
+/* =========================================================
+   ACCOUNT DROPDOWN
+========================================================= */
 
 .account-dropdown {
   position: relative;
@@ -758,14 +760,16 @@
 
 .account-button {
   display: flex;
+
   align-items: center;
 
   padding: 0;
 
   border: none;
+
   background: none;
 
-  color: white;
+  color: #c4c4c4;
 
   cursor: pointer;
 
@@ -776,14 +780,15 @@
   color: #ccc;
 }
 
-/* =========================
+/* =========================================================
    ACCOUNT OVERLAY
-========================= */
+========================================================= */
 
 .account-overlay {
   position: absolute;
 
   top: calc(100% + 10px);
+
   right: 0;
 
   min-width: 170px;
@@ -799,11 +804,14 @@
   z-index: 10000;
 }
 
-/* Profile + Disconnect */
+/* =========================================================
+   PROFILE + DISCONNECT
+========================================================= */
 
 .account-overlay a,
 .account-overlay button {
   display: flex;
+
   align-items: center;
 
   width: 100%;
@@ -813,6 +821,7 @@
   gap: 10px;
 
   border: none;
+
   background: none;
 
   color: rgb(231, 230, 230);
@@ -826,9 +835,128 @@
   cursor: pointer;
 }
 
-/* Hover */
+/* =========================================================
+   ACCOUNT DROPDOWN HOVER
+========================================================= */
 
 .account-overlay a:hover,
 .account-overlay button:hover {
   background-color: #2d2d2d;
+}
+
+/* =========================================================
+   THEME SWITCH
+========================================================= */
+
+/* The switch - the box around the slider */
+
+.switch {
+  font-size: 60%;
+  position: relative;
+  display: inline-block;
+  width: 30%;
+  height: 1.2rem;
+  margin-top: 8%;
+  flex-shrink: 0;
+}
+
+/* Hide default HTML checkbox */
+
+.switch input {
+  opacity: 0;
+
+  width: 0;
+
+  height: 0;
+}
+
+/* Slider */
+
+.slider {
+  --background: #535353;
+
+  position: absolute;
+
+  cursor: pointer;
+
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  background-color: var(--background);
+
+  transition: 0.5s;
+
+  border-radius: 30px;
+}
+
+.slider:before {
+  position: absolute;
+
+  content: "";
+
+  height: 1.4em;
+
+  width: 1.3em;
+  border-radius: 50%;
+
+  left: 10%;
+  bottom: 15%;
+
+  box-shadow: inset 8px -4px 0px 0px #c4c4c4;
+
+  background: var(--background);
+
+  transition: 0.5s;
+}
+
+input:checked + .slider {
+  background-color: #535353;
+}
+
+input:checked + .slider:before {
+  transform: translateX(100%);
+
+  box-shadow: inset 15px -4px 0px 15px #c4c4c4;
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+#mainNavbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+#mainNavbar::-webkit-scrollbar-track {
+  background: #111;
+}
+
+#mainNavbar::-webkit-scrollbar-thumb {
+  background: #555;
+
+  border-radius: 10px;
+}
+
+#mainNavbar::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+/* =========================================================
+   LOGO FLOAT ANIMATION
+========================================================= */
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
 }

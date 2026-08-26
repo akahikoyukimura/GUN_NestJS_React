@@ -300,7 +300,7 @@ const Home = () => {
                 <div className="home-content">
                   {/* Slide 2 can have completely different HTML */}
                   <h2 className="slide2-title-1">
-                    WELCOME TO <i class="bi bi-crosshair "></i>
+                    WELCOME TO <i className="bi bi-crosshair "></i>
                   </h2>
                   <h1 className="slide2-title">TRIGGER INOVATIONS</h1>
 
