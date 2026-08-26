@@ -35,6 +35,11 @@ const AppRoutes = () => {
       <Route element={<AppLayout />}>
         <Route element={<ProtectedRoute />}>
           <Route path="/product" element={<Products />} />
+          <Route path="/product/:category" element={<Products />} />
+          <Route
+            path="/product/:category/:subCategory1"
+            element={<Products />}
+          />
           <Route path="/product/:id" element={<Product />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/home" element={<Home />} />

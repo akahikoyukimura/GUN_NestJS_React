@@ -46,12 +46,12 @@ const Navbar = () => {
           <NavLink className="navbar-brand p-0 m-0" to="/home">
             <div className="c-nav-img">
               <img
-                src="./assets/logo.png"
+                src="/assets/logo.png"
                 alt="Logo"
                 className="logo-home mr-1"
               />
 
-              <img src="./assets/name.png" alt="name" className="logo" />
+              <img src="/assets/name.png" alt="name" className="logo" />
             </div>
           </NavLink>
 
@@ -170,7 +170,7 @@ const Navbar = () => {
               </li>
 
               <li>
-                <NavLink className="nav-link" to="/product">
+                <NavLink className="nav-link" to="/product/guns">
                   FIREARMS
                 </NavLink>
               </li>
@@ -182,13 +182,13 @@ const Navbar = () => {
               </li>
 
               <li>
-                <NavLink className="nav-link" to="/about">
+                <NavLink className="nav-link" to="/product/accessories">
                   ACCESSORIES
                 </NavLink>
               </li>
 
               <li>
-                <NavLink className="nav-link" to="/about">
+                <NavLink className="nav-link" to="/product/parts">
                   GUNS PARTS
                 </NavLink>
               </li>
@@ -237,7 +237,7 @@ const Navbar = () => {
               </li>
 
               <li className="nav-item">
-                <NavLink className="nav-link" to="/product">
+                <NavLink className="nav-link" to="/product/guns">
                   FIREARMS
                 </NavLink>
               </li>
@@ -249,13 +249,13 @@ const Navbar = () => {
               </li>
 
               <li className="nav-item">
-                <NavLink className="nav-link" to="/about">
+                <NavLink className="nav-link" to="/product/accesories">
                   ACCESSORIES
                 </NavLink>
               </li>
 
               <li className="nav-item">
-                <NavLink className="nav-link" to="/about">
+                <NavLink className="nav-link" to="/product/parts">
                   GUNS PARTS
                 </NavLink>
               </li>
