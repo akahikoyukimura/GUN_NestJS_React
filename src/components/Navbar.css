@@ -904,8 +904,7 @@
   left: 10%;
   bottom: 15%;
 
-  box-shadow: inset 8px -4px 0px 0px #c4c4c4;
-
+  box-shadow: inset 6px 0px 0px 0px #c4c4c4;
   background: var(--background);
 
   transition: 0.5s;
