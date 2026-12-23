@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { clearToken } from "../utils/authStorage";
 import { useAuth } from "../contexts/AuthContext";
 import { useTheme } from "../contexts/ThemeContext";
+import { useSelector } from "react-redux";
 const Navbar = () => {
   const navigate = useNavigate();
   const [accountOpen, setAccountOpen] = useState(false);
@@ -34,6 +35,9 @@ const Navbar = () => {
     setAccountOpen(false);
     navigate("/login");
   };
+
+  const cart = useSelector((state) => state.handleCart);
+  const totalItems = cart.reduce((total, product) => total + product.qty, 0);
 
   return (
     <div className="sticky-top c-color">
@@ -140,7 +144,7 @@ const Navbar = () => {
                 <a href="/cart">Cart</a>
 
                 <span>
-                  <i className="bi bi-0-circle-fill ml-3"></i>
+                  <div className="circle">{totalItems}</div>
                 </span>
               </div>
 

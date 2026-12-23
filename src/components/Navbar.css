@@ -959,3 +959,17 @@ input:checked + .slider:before {
     transform: translateY(0);
   }
 }
+
+.circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #a92323;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  color: #000000;
+  font-weight: 600;
+  margin-left: 10px;
+}

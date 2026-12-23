@@ -30,6 +30,12 @@
   border-bottom: 1px solid #8f8e8eab;
 }
 
+.green-toast {
+  color: #a6f4a9;
+  background-color: #304831;
+  border-bottom: 1px solid #7abc91ab;
+}
+
 .error-toast-content {
   display: flex;
   align-items: center;
@@ -51,6 +57,14 @@
   background: transparent;
   color: #dfd1d1ab;
 
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.green-toast-close {
+  border: none;
+  background: transparent;
+  color: #a6f4a9;
   font-size: 24px;
   font-weight: bold;
 }

@@ -630,8 +630,7 @@ const Products = () => {
                                 type="button"
                                 className="product-action-btn cart-btn"
                                 onClick={() => {
-                                  toast.success("Added to cart");
-
+                                  showToast(TOAST_TYPES.GREEN, "Added to cart");
                                   addProduct(product);
                                 }}
                               >

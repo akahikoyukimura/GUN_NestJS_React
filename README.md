@@ -101,4 +101,60 @@ const HandleLogin = async (e) => {
   };
 ```
 
+## Toast && Loading
+- use useCallback function to avoid creating a new reference and refreshing the parent each time caller
+```
+  const showToast = useCallback((type, message) => {
+    setToast({type,message,});
+  }, []);
+```
+## Redux 
+user click -> action: dispatch() -> reducer : update state -> store : store the new state -> useSeector() to get the new sate
+
+1. create store :
+```
+const store = configureStore({
+    reducer: rootReducers,
+
+})
+
+with 
+
+const rootReducers = combineReducers({
+    handleCart, // here to add all your reducers - no slices
+})
+```
+2. Connect Redux to React : index.js
+```
+<Provider store={store}>
+            <App />
+        </Provider>
+```
+3. Use Redux inside a component
+```
+  const addProduct = (product) => {
+    dispatch(addCart(product));
+  };
+```
+4. create action :
+```
+export const addCart = (product) =>{
+    return {
+        type:"ADDITEM",
+        payload:product
+    }
+}
+```
+5. useSelector to read from store
+```
+const state = useSelector((state) => state.handleCart);
+```
+6. get totalItem in cart icon : use .reduce() function
+```
+  const totalItems = cart.reduce(
+    (total, product) => total + product.qty,
+    0
+  );
+```
+
 
