@@ -2,6 +2,15 @@
 
 npm run dev
 
+## project
+- Order service:
+Owns the customer's order, products, order total and order status.
+
+- Shipping service:
+Owns shipment creation, carrier assignment, tracking, delivery attempts, delivery failures and cash collection confirmation.
+
+
+
 ## info 
 ```
 Request
