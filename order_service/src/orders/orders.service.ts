@@ -9,6 +9,7 @@ import { ClientKafka } from '@nestjs/microservices';
 import { JsonStorageService } from '../storage/json-storage.service';
 import { Order, OrderStatus, PaymentStatus } from './orders.types';
 import { CreateOrderDto } from './dto/create-order.dto';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable()
 export class OrdersService {
@@ -55,16 +56,18 @@ export class OrdersService {
     await this.storage.insert(order);
 
     // Notify Shipping Service.
-    this.kafka.emit('order.created', {
-      eventId: randomUUID(),
-      eventType: 'order.created',
-      occurredAt: now,
-      data: {
-        orderId: order.id,
-        userId: order.userId,
-        shippingAddress: order.shippingAddress,
-      },
-    });
+    await firstValueFrom(
+      this.kafka.emit('order.created', {
+        eventId: randomUUID(),
+        eventType: 'order.created',
+        occurredAt: now,
+        data: {
+          orderId: order.id,
+          userId: order.userId,
+          shippingAddress: order.shippingAddress,
+        },
+      }),
+    );
 
     return order;
   }

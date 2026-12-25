@@ -3,9 +3,10 @@ import { JsonStorageService } from '../storage/json-storage.service';
 import { ShippingController } from './shipping.controller';
 import { ShippingEventsController } from './shipping.events.controller';
 import { ShippingService } from './shipping.service';
+import { KafkaModule } from '../kafka/kafka.module';
 
 @Module({
-  imports: [],
+  imports: [KafkaModule],
   controllers: [ShippingController, ShippingEventsController],
   providers: [
     ShippingService,

@@ -12,6 +12,7 @@ import { ClientKafka } from '@nestjs/microservices';
 import { JsonStorageService } from '../storage/json-storage.service';
 
 import { Shipment, ShippingStatus } from './shipping.types';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable()
 export class ShippingService {
@@ -56,17 +57,18 @@ export class ShippingService {
     };
 
     await this.storage.insert(shipment);
-
-    this.kafka.emit('shipping.created', {
-      eventId: randomUUID(),
-      eventType: 'shipping.created',
-      occurredAt: now,
-      data: {
-        orderId: shipment.orderId,
-        shippingId: shipment.id,
-        shippingStatus: shipment.status,
-      },
-    });
+    await firstValueFrom(
+      this.kafka.emit('shipping.created', {
+        eventId: randomUUID(),
+        eventType: 'shipping.created',
+        occurredAt: now,
+        data: {
+          orderId: shipment.orderId,
+          shippingId: shipment.id,
+          shippingStatus: shipment.status,
+        },
+      }),
+    );
 
     return shipment;
   }
@@ -121,16 +123,18 @@ export class ShippingService {
       updatedAt: new Date().toISOString(),
     });
 
-    this.kafka.emit('shipping.status.updated', {
-      eventId: randomUUID(),
-      eventType: 'shipping.status.updated',
-      occurredAt: new Date().toISOString(),
-      data: {
-        orderId: shipment.orderId,
-        shippingId: shipment.id,
-        status,
-      },
-    });
+    await firstValueFrom(
+      this.kafka.emit('shipping.status.updated', {
+        eventId: randomUUID(),
+        eventType: 'shipping.status.updated',
+        occurredAt: new Date().toISOString(),
+        data: {
+          orderId: shipment.orderId,
+          shippingId: shipment.id,
+          status,
+        },
+      }),
+    );
 
     return updated;
   }

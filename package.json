@@ -39,7 +39,8 @@
     "eject": "react-scripts eject",
     "backend": "npm run start:dev --prefix backend_NestJS",
     "order": "npm run start:dev --prefix order-service",
-    "dev": "concurrently \"npm start\" \"npm run backend\" \"npm run order\""
+    "shipping": "npm run start:dev --prefix shipping-service",
+    "dev": "concurrently \"npm start\" \"npm run backend\" \"npm run order\" \"npm run shipping\""
   },
   "eslintConfig": {
     "extends": [
